@@ -1,0 +1,63 @@
+{
+  "version": "2024.1.0",
+  "name": "03_MMM_Analytics",
+  "description": "Join channel_roi with decomposition aggregates \u2192 mmm_channel_summary.csv",
+  "parameters": {
+    "parameters": {}
+  },
+  "initialNodes": [
+    "4005B3FF-68DA-40D6-85E6-B020FF076054"
+  ],
+  "nodes": {
+    "4005B3FF-68DA-40D6-85E6-B020FF076054": {
+      "nodeType": ".v1.ConnectExtract",
+      "name": "Input channel_roi",
+      "id": "4005B3FF-68DA-40D6-85E6-B020FF076054",
+      "baseType": "transform",
+      "nextNodes": [
+        {
+          "namespace": "Default",
+          "nextNodeId": "47BA8F87-66C7-441F-A866-1DCE60167BBC",
+          "nextNamespace": "Default"
+        }
+      ],
+      "serialize": false,
+      "description": "",
+      "properties": {
+        "filePath": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/sample/mmm/channel_roi.csv"
+      }
+    },
+    "47BA8F87-66C7-441F-A866-1DCE60167BBC": {
+      "nodeType": ".v1.Aggregate",
+      "name": "Aggregate decomposition",
+      "id": "47BA8F87-66C7-441F-A866-1DCE60167BBC",
+      "baseType": "transform",
+      "nextNodes": [
+        {
+          "namespace": "Default",
+          "nextNodeId": "09437516-4A01-46A6-9923-8D7DEF80DFF8",
+          "nextNamespace": "Default"
+        }
+      ],
+      "serialize": false,
+      "description": "",
+      "properties": {
+        "sourceFile": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/sample/mmm/decomposition.csv"
+      }
+    },
+    "09437516-4A01-46A6-9923-8D7DEF80DFF8": {
+      "nodeType": ".v1.Output",
+      "name": "Output mmm summary",
+      "id": "09437516-4A01-46A6-9923-8D7DEF80DFF8",
+      "baseType": "transform",
+      "nextNodes": [],
+      "serialize": false,
+      "description": "",
+      "properties": {
+        "outputFile": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/staged/mmm_channel_summary.csv"
+      }
+    }
+  },
+  "documentId": "def91220-0cd0-4587-832e-f745e13ac76c",
+  "repositoryId": "c061aed0-98aa-417c-bdd9-f9defab8b3c2"
+}

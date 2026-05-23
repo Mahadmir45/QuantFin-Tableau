@@ -1,0 +1,66 @@
+{
+  "version": "2024.1.0",
+  "name": "02_Topology_Backtest",
+  "description": "Join topology equity curve with signals \u2192 topology.csv",
+  "parameters": {
+    "parameters": {}
+  },
+  "initialNodes": [
+    "EC43366D-AEC7-4B77-9898-91B4B6C0AA7C"
+  ],
+  "nodes": {
+    "EC43366D-AEC7-4B77-9898-91B4B6C0AA7C": {
+      "nodeType": ".v1.ConnectExtract",
+      "name": "Input equity",
+      "id": "EC43366D-AEC7-4B77-9898-91B4B6C0AA7C",
+      "baseType": "transform",
+      "nextNodes": [
+        {
+          "namespace": "Default",
+          "nextNodeId": "181BEFCC-D2E3-4974-86B2-1F15D6E4FC55",
+          "nextNamespace": "Default"
+        }
+      ],
+      "serialize": false,
+      "description": "",
+      "properties": {
+        "filePath": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/sample/topology_equity_curve.csv"
+      }
+    },
+    "181BEFCC-D2E3-4974-86B2-1F15D6E4FC55": {
+      "nodeType": ".v1.Join",
+      "name": "Join signals",
+      "id": "181BEFCC-D2E3-4974-86B2-1F15D6E4FC55",
+      "baseType": "transform",
+      "nextNodes": [
+        {
+          "namespace": "Default",
+          "nextNodeId": "C82B56A2-AC13-42B9-8C4D-9EE71BB35DC9",
+          "nextNamespace": "Default"
+        }
+      ],
+      "serialize": false,
+      "description": "",
+      "properties": {
+        "rightFile": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/sample/topology_signals.csv",
+        "joinKeys": [
+          "date"
+        ]
+      }
+    },
+    "C82B56A2-AC13-42B9-8C4D-9EE71BB35DC9": {
+      "nodeType": ".v1.Output",
+      "name": "Output topology",
+      "id": "C82B56A2-AC13-42B9-8C4D-9EE71BB35DC9",
+      "baseType": "transform",
+      "nextNodes": [],
+      "serialize": false,
+      "description": "",
+      "properties": {
+        "outputFile": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/staged/topology.csv"
+      }
+    }
+  },
+  "documentId": "8f882dd8-5973-4a95-8104-6196133dbfdf",
+  "repositoryId": "2e94a025-dd77-42a4-a3b9-12f6b677e744"
+}

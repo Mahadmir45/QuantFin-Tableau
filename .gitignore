@@ -1,0 +1,20 @@
+# Live exports from QuantFin monorepo
+data/raw/
+
+# Prep / Tableau extracts (regenerate locally)
+data/staged/*.hyper
+data/staged/*.tde
+
+# Tableau local settings
+*.tds
+*.tdsx
+
+# Environment
+.env
+.venv/
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

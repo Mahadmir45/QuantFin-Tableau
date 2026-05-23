@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook source-build="2024.1.0" version="18.1" xml:base="http://web.tableau.com/xml/api" xmlns:user="http://www.tableau.com/xml/api/user">
+  <document-format-change-manifest />
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+  </preferences>
+  <datasources>
+    <datasource name="MarketPrices" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample" filename="prices_long.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="prices_long" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="Returns" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample" filename="returns_long.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="returns_long" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="TopologyEquity" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample" filename="topology_equity_curve.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="topology_equity_curve" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="TopologySignals" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample" filename="topology_signals.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="topology_signals" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="TopologyWeights" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample" filename="topology_weights.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="topology_weights" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="MMM_ROI" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample/mmm" filename="channel_roi.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="channel_roi" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="MMM_Decomposition" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample/mmm" filename="decomposition.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="decomposition" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="MMM_Allocation" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample/mmm" filename="optimal_allocation.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="optimal_allocation" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+    <datasource name="MMM_Scenarios" version="18.1" inline="true">
+      <connection class="textscan" directory="data/sample/mmm" filename="scenario_analysis.csv" delimiter="," header="yes" charset="UTF-8" />
+      <relation name="scenario_analysis" type="table" connection="">
+        <columns />
+      </relation>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Home">
+      <title>Home</title>
+      <datasources>
+        <datasource name="MarketPrices" caption="MarketPrices" />
+      </datasources>
+      <pane>
+        <view type="text" />
+      </pane>
+    </worksheet>
+    <worksheet name="Market Overview">
+      <title>Market Overview</title>
+      <datasources>
+        <datasource name="MarketPrices" caption="MarketPrices" />
+      </datasources>
+      <pane>
+        <view type="line" />
+      </pane>
+    </worksheet>
+    <worksheet name="Topology Alpha">
+      <title>Topology Alpha</title>
+      <datasources>
+        <datasource name="TopologyEquity" caption="TopologyEquity" />
+      </datasources>
+      <pane>
+        <view type="line" />
+      </pane>
+    </worksheet>
+    <worksheet name="Portfolio Snapshot">
+      <title>Portfolio Snapshot</title>
+      <datasources>
+        <datasource name="TopologyWeights" caption="TopologyWeights" />
+      </datasources>
+      <pane>
+        <view type="bar" />
+      </pane>
+    </worksheet>
+    <worksheet name="Marketing MMM">
+      <title>Marketing MMM</title>
+      <datasources>
+        <datasource name="MMM_ROI" caption="MMM_ROI" />
+      </datasources>
+      <pane>
+        <view type="bar" />
+      </pane>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="Executive Dashboard">
+      <title>QuantFin Analytics — Unified Dashboard</title>
+      <zones>
+        <zone id="1" name="Home" type="worksheet" x="0" y="0" w="500" h="300" worksheet="Home" />
+        <zone id="2" name="Market Overview" type="worksheet" x="500" y="0" w="500" h="300" worksheet="Market Overview" />
+        <zone id="3" name="Topology Alpha" type="worksheet" x="0" y="300" w="500" h="300" worksheet="Topology Alpha" />
+        <zone id="4" name="Portfolio Snapshot" type="worksheet" x="500" y="300" w="500" h="300" worksheet="Portfolio Snapshot" />
+        <zone id="5" name="Marketing MMM" type="worksheet" x="0" y="600" w="500" h="300" worksheet="Marketing MMM" />
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>

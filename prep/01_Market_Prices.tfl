@@ -1,0 +1,65 @@
+{
+  "version": "2024.1.0",
+  "name": "01_Market_Prices",
+  "description": "Load prices_long + returns_long, merge, add rolling returns \u2192 market_prices.csv",
+  "parameters": {
+    "parameters": {}
+  },
+  "initialNodes": [
+    "B22089DA-6574-453A-9FCD-3531855B93AD"
+  ],
+  "nodes": {
+    "B22089DA-6574-453A-9FCD-3531855B93AD": {
+      "nodeType": ".v1.ConnectExtract",
+      "name": "Input prices_long",
+      "id": "B22089DA-6574-453A-9FCD-3531855B93AD",
+      "baseType": "transform",
+      "nextNodes": [
+        {
+          "namespace": "Default",
+          "nextNodeId": "5C95E112-9FEE-4F12-9B15-E8B8182B69A2",
+          "nextNamespace": "Default"
+        }
+      ],
+      "serialize": false,
+      "description": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/sample/prices_long.csv",
+      "properties": {
+        "connectionType": "csv",
+        "filePath": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/sample/prices_long.csv"
+      }
+    },
+    "5C95E112-9FEE-4F12-9B15-E8B8182B69A2": {
+      "nodeType": ".v1.Join",
+      "name": "Join returns",
+      "id": "5C95E112-9FEE-4F12-9B15-E8B8182B69A2",
+      "baseType": "transform",
+      "nextNodes": [
+        {
+          "namespace": "Default",
+          "nextNodeId": "8190E483-8EA6-4ED3-A76D-157E8CF7480E",
+          "nextNamespace": "Default"
+        }
+      ],
+      "serialize": false,
+      "description": "Join returns_long on date + ticker",
+      "properties": {
+        "joinType": "left",
+        "rightFile": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/sample/returns_long.csv"
+      }
+    },
+    "8190E483-8EA6-4ED3-A76D-157E8CF7480E": {
+      "nodeType": ".v1.Output",
+      "name": "Output market_prices",
+      "id": "8190E483-8EA6-4ED3-A76D-157E8CF7480E",
+      "baseType": "transform",
+      "nextNodes": [],
+      "serialize": false,
+      "description": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/staged/market_prices.csv",
+      "properties": {
+        "outputFile": "/Users/mirmuhammadmahad/Desktop/quantprojs/QuantFin-Tableau/data/staged/market_prices.csv"
+      }
+    }
+  },
+  "documentId": "502ef33b-2eb8-455e-8094-f96b8800cf95",
+  "repositoryId": "b71ae529-b950-4416-9351-4a0a167a8d13"
+}

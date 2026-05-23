@@ -1,0 +1,7 @@
+parameter,mean,sd
+beta_tv,0.3,0.02
+beta_digital_video,0.22,0.02
+beta_paid_search,0.25,0.02
+beta_paid_social,0.18,0.02
+beta_display,0.1,0.02
+beta_print,0.06,0.02
